@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 2.3: Lưu model cục bộ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 2.3: F5 không tải lại model</h1>
+<p>Trang tự nạp model và runtime ngay khi mở. Nhấn F5 rồi so cột "Lấy từ".</p>
+<div class="row">
+  <button id="reload">Tải lại trang (F5)</button>
+  <button id="clear">Xóa bộ nhớ đệm</button>
+  <span id="status"></span>
+</div>
+<table>
+  <thead><tr><th>File</th><th>Dung lượng (MB)</th><th>Lấy từ</th><th>Thời gian (ms)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="hud" id="result"></div>
+<script type="module" src="main.js"></script>
+</html>

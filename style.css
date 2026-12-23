@@ -1,0 +1,21 @@
+body { font: 15px/1.5 system-ui, sans-serif; margin: 24px auto; max-width: 1200px; padding: 0 16px; color: #1c2024; background: #fff; }
+h1 { font-size: 22px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+button, input, select { font: inherit; padding: 4px 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+video, canvas { width: 100%; background: #111; display: block; }
+table { margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { border: 1px solid #ccd; padding: 4px 10px; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+.hud { font: 13px/1.6 ui-monospace, monospace; background: #14181c; color: #d5f5d5; padding: 8px 12px; margin: 8px 0; white-space: pre-wrap; }
+.track { height: 40px; background: #eef; position: relative; overflow: hidden; }
+.ball { width: 40px; height: 40px; border-radius: 50%; background: #d33; position: absolute; left: 0; }
+.stage { position: relative; max-width: 960px; }
+.stage canvas { position: absolute; inset: 0; height: 100%; background: none; }
+.note { color: #555; }
+.toc td { text-align: left; }
+small { color: #555; }
+details { margin: 8px 0; }
+.guide { background: #f3f6fb; border-left: 4px solid #4a7bd0; padding: 8px 14px; margin: 12px 0; }
+.guide p { margin: 4px 0; }

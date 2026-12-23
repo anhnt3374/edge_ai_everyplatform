@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 5.1: Chuỗi nhiều model</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 5.1: Ghép nhiều model thành một chuỗi</h1>
+<div class="guide">
+  <p><b>Nhánh A:</b> tìm mặt → bám theo → căn thẳng → vector → so với người quen. Bấm <b>Nạp 3 người mẫu</b> trước khi chạy.</p>
+  <p><b>Nhánh B:</b> tìm xe → bám theo → tìm biển → đọc chữ → bỏ phiếu qua nhiều frame.</p>
+  <p><b>Nhìn gì:</b> số ID có giữ nguyên khi vật di chuyển không, và dòng "Stage 2" về 0 ngay khi mọi người đã được nhận ra.</p>
+</div>
+<div class="row">
+  <select id="branch">
+    <option value="face">A. Khuôn mặt</option>
+    <option value="gate">B. Biển số, camera cổng</option>
+    <option value="road">B. Biển số, camera đường phố</option>
+  </select>
+  <select id="ep"><option value="webgpu">WebGPU</option><option value="wasm">WASM 4 thread</option></select>
+  <button id="sample">Chạy video mẫu</button>
+  <input id="file" type="file" accept="video/*" title="Chạy file video của bạn">
+  <input id="url" size="28" placeholder="rtsp://... (cần chạy lap01)">
+  <button id="live">Chạy RTSP</button>
+  <button id="stop">Dừng</button>
+</div>
+<div class="hud" id="hud">Chưa chạy</div>
+<div class="grid" style="grid-template-columns: minmax(480px, 2.4fr) minmax(240px, 1fr)">
+  <div class="stage"><video id="video" muted loop playsinline></video><canvas id="overlay"></canvas></div>
+  <div>
+    <section id="facePanel">
+      <h2>Người quen</h2>
+      <div class="row"><button id="seed">Nạp 3 người mẫu</button><button id="crowd">Thêm 100 người giả</button><button id="clear">Xóa hết</button></div>
+      <div class="row"><input id="name" size="14" placeholder="Tên"><input id="photo" type="file" accept="image/*"></div>
+      <p id="people"></p>
+    </section>
+    <section id="platePanel" hidden>
+      <h2>Biển số đã chốt</h2>
+      <table><thead><tr><th>ID</th><th>Ảnh</th><th>Đọc được</th></tr></thead><tbody id="plates"></tbody></table>
+    </section>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</html>

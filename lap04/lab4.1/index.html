@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 4.1: FP32, FP16, INT8</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 4.1: Nén model thì được gì, mất gì?</h1>
+<div class="guide">
+  <p><b>Việc cần làm:</b> chạy cùng một model ở nhiều mức nén, trên 50 ảnh có sẵn đáp án.</p>
+  <p><b>Nhìn cột nào:</b> dung lượng và FPS là cái được, cột "Độ chính xác" là cái mất. Để ý bản <code>int8-naive</code>.</p>
+</div>
+<div class="row"><button id="go">Chấm điểm tất cả (1 đến 2 phút)</button> <span id="status"></span></div>
+
+<h2>YOLO11n: nhận diện vật thể</h2>
+<table><thead><tr><th>Bản</th><th>MB</th><th>FPS WebGPU</th><th>FPS WASM 4 thread</th><th>mAP@0.5 WebGPU</th><th>mAP@0.5 WASM</th></tr></thead><tbody id="yolo"></tbody></table>
+<h2 style="margin-top:20px">SFace: khuôn mặt thành vector 128 số</h2>
+<table><thead><tr><th>Bản</th><th>MB</th><th>FPS WebGPU</th><th>FPS WASM 4 thread</th><th>Cosine với FP32, WebGPU</th><th>Cosine với FP32, WASM</th></tr></thead><tbody id="sface"></tbody></table>
+<p class="note">FPS chỉ tính thời gian model chạy. Cosine hiện giá trị trung bình, trong ngoặc là khuôn mặt tệ nhất.</p>
+<script type="module" src="main.js"></script>
+</html>

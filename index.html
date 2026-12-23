@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>AI trong trình duyệt: các bài lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>AI trong trình duyệt: các bài lab</h1>
+<div class="hud" id="env">Đang kiểm tra trình duyệt...</div>
+<table class="toc">
+  <thead><tr><th>Lab</th><th>Câu hỏi bài lab trả lời</th></tr></thead>
+  <tbody>
+    <tr><td><a href="http://127.0.0.1:1984/lab1.1/">1.1</a></td><td>Đưa camera RTSP lên web bằng đường nào ít trễ nhất? <small>(cần chạy lap01/scripts/run.sh)</small></td></tr>
+    <tr><td><a href="http://127.0.0.1:1984/lab1.2/">1.2</a></td><td>Xử lý nặng ở đâu để trang không đơ? <small>(cần chạy lap01/scripts/run.sh)</small></td></tr>
+    <tr><td><a href="/lap02/lab2.1/">2.1</a></td><td>Model AI thật chạy nhanh cỡ nào trên CPU và GPU?</td></tr>
+    <tr><td><a href="/lap02/lab2.2/">2.2</a></td><td>Phần nào của model không chạy được trên GPU?</td></tr>
+    <tr><td><a href="/lap02/lab2.3/">2.3</a></td><td>Làm sao để F5 không phải tải lại model?</td></tr>
+    <tr><td><a href="/lap03/lab3.1/">3.1</a></td><td>Chuẩn bị ảnh cho model bằng JS, C++ hay GPU?</td></tr>
+    <tr><td><a href="/lap04/lab4.1/">4.1</a></td><td>Nén model nhỏ lại thì mất bao nhiêu độ chính xác?</td></tr>
+    <tr><td><a href="/lap04/lab4.2/">4.2</a></td><td>Tự huấn luyện một model đọc biển số Việt Nam</td></tr>
+    <tr><td><a href="/lap05/lab5.1/">5.1</a></td><td>Ghép nhiều model: nhận diện khuôn mặt, đọc biển số xe</td></tr>
+    <tr><td><a href="/lap05/lab5.2/">5.2</a></td><td>Cảnh đông người thì làm sao không tụt FPS?</td></tr>
+    <tr><td><a href="/lap06/lab6.1/">6.1</a></td><td>Chạy 4 camera nhiều giờ mà không tràn bộ nhớ</td></tr>
+    <tr><td><a href="/lap06/lab6.2/">6.2</a></td><td>Gửi kết quả sang app FLOW</td></tr>
+  </tbody>
+</table>
+<script type="module">
+  const adapter = await navigator.gpu?.requestAdapter();
+  const gpu = adapter ? `${adapter.info.vendor} ${adapter.info.architecture}${adapter.info.isFallbackAdapter ? ' (giả lập bằng CPU, sẽ rất chậm)' : ''}`
+    : 'KHÔNG CÓ, hãy mở bằng ./scripts/chrome.sh';
+  const f16 = adapter?.features.has('shader-f16') ? 'có' : 'không';
+  document.getElementById('env').textContent =
+    `WebGPU: ${gpu} | số thực 16 bit (Lab 4.1): ${f16}\nWASM nhiều thread: ${crossOriginIsolated ? 'được' : 'KHÔNG (thiếu COOP/COEP)'} | số luồng CPU: ${navigator.hardwareConcurrency}`;
+</script>
+</html>

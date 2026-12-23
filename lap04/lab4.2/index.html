@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 4.2: Model đọc biển số</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 4.2: Model đọc biển số Việt Nam, tự huấn luyện</h1>
+<div class="guide">
+  <p>Model này <b>chỉ học từ biển số giả do máy vẽ</b>, chưa từng thấy ảnh thật. Ở đây nó làm bài thi trên 14 ảnh thật.</p>
+  <p><b>Nhìn gì:</b> ký tự đỏ là đọc sai. Chữ càng nhạt là model càng thiếu tự tin: chỗ sai thường cũng là chỗ nhạt.</p>
+</div>
+<div class="row">
+  <select id="ep"><option value="webgpu">WebGPU</option><option value="wasm">WASM 4 thread</option></select>
+  <select id="model"><option value="plate-ocr">FP32</option><option value="plate-ocr-fp16">FP16</option></select>
+  <button id="go">Làm bài thi 14 ảnh</button>
+  <label>hoặc ảnh của bạn: <input id="file" type="file" accept="image/*" multiple></label>
+  <span id="status"></span>
+</div>
+<div class="hud" id="result">Chưa chạy</div>
+<table><thead><tr><th>Ảnh đưa vào model (192x96)</th><th>Đọc được</th><th>Đáp án</th></tr></thead><tbody id="rows"></tbody></table>
+<script type="module" src="main.js"></script>
+</html>

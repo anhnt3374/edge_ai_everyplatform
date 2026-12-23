@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 2.2: Node rơi về CPU</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 2.2: Node nào chạy GPU, node nào rơi về CPU?</h1>
+<div class="row"><button id="go">Chạy phân tích</button> <span id="status"></span></div>
+
+<h2>1. Vị trí chạy của các node (khi yêu cầu WebGPU)</h2>
+<table>
+  <thead><tr><th>Model</th><th>Node trên GPU</th><th>Node trên CPU</th><th>Lần copy GPU/CPU</th></tr></thead>
+  <tbody id="placement"></tbody>
+</table>
+<div class="hud" id="cpuNodes">Chưa chạy</div>
+
+<h2>2. NMS trong graph và NMS bằng JS</h2>
+<table>
+  <thead><tr><th>Cấu hình</th><th>Infer (ms)</th><th>Post (ms)</th><th>Infer + Post (ms)</th><th>Số vật thể</th></tr></thead>
+  <tbody id="compare"></tbody>
+</table>
+<div class="hud" id="agree">Chưa chạy</div>
+<script type="module" src="main.js"></script>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Module AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>body { margin: 12px auto; }</style>
+<h2>Module AI</h2>
+<div class="row">
+  <select id="branch"><option value="face">Khuôn mặt</option><option value="gate">Biển số, cổng</option><option value="road">Xe trên đường</option></select>
+  <button id="run">Chạy</button><button id="stop">Dừng</button>
+  <input id="file" type="file" accept="video/*">
+</div>
+<div class="row">
+  <input id="cameraId" value="cam-01" size="8" title="camera_id">
+  <label><input type="checkbox" id="http"> Gửi thêm qua HTTP tới 127.0.0.1:8030</label>
+</div>
+<div class="hud" id="hud">Chưa chạy</div>
+<div class="stage"><video id="video" muted loop playsinline></video><canvas id="overlay"></canvas></div>
+<script type="module" src="camera.js"></script>
+</html>

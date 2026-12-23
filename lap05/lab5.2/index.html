@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 5.2: Cảnh đông người</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 5.2: Cảnh đông người thì làm sao không tụt FPS?</h1>
+<div class="guide">
+  <p><b>Thí nghiệm:</b> 2 cảnh (1 người, đông người) x 2 cách (không giới hạn, tối đa K khuôn mặt mỗi frame).</p>
+  <p><b>Nhìn cột nào:</b> "Frame chậm nhất" là lúc hình khựng. Giới hạn K làm nó giảm, đổi lại mỗi người phải "Chờ có tên" lâu hơn.</p>
+</div>
+<div class="row">
+  <label>K = <input id="k" type="number" value="2" min="1" max="20" style="width:4em"></label>
+  <label>Mỗi cảnh <input id="seconds" type="number" value="12" min="5" max="120" style="width:5em"> giây</label>
+  <button id="go">Chạy thí nghiệm</button>
+  <span id="status"></span>
+</div>
+<table>
+  <thead><tr><th>Cảnh</th><th>Giới hạn</th><th>Số mặt TB</th><th>FPS</th><th>Frame thường (ms)</th><th>Frame chậm nhất (ms)</th><th>Chờ có tên TB (ms)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<h2 style="margin-top:20px">Thời gian xử lý từng frame (cột đỏ: frame có chạy Stage 2)</h2>
+<div id="charts"></div>
+<div class="stage" style="max-width:640px"><video id="video" muted loop playsinline></video><canvas id="overlay"></canvas></div>
+<script type="module" src="main.js"></script>
+</html>

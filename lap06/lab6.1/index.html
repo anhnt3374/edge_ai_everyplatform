@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 6.1: Giám sát 4 camera</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<h1>Lab 6.1: Giám sát 4 camera, chạy lâu không tràn bộ nhớ</h1>
+<div class="guide">
+  <p><b>Bước 1:</b> bấm Bắt đầu, để chạy vài phút. Hai số "đang mở" phải luôn về 0 và đường RAM phải đi ngang.</p>
+  <p><b>Bước 2:</b> tích "Quên tensor.dispose()" rồi mở Chrome Task Manager (<code>Shift+Esc</code>) xem cột GPU memory leo lên, trong khi đường RAM bên dưới vẫn đi ngang.</p>
+  <p><b>Bước 3:</b> bấm hai nút "Giả lập" và xem hệ thống tự hồi phục.</p>
+</div>
+<div class="row">
+  <button id="start">Bắt đầu</button><button id="stop">Dừng</button>
+  <button id="full">Toàn màn hình</button>
+  <button id="killCam">Giả lập camera 1 mất hình</button><button id="killGpu">Giả lập mất GPU</button>
+</div>
+<div class="row">
+  <label><input type="checkbox" id="leakFrames"> Quên frame.close()</label>
+  <label><input type="checkbox" id="leakTensors"> Quên tensor.dispose() (tự dừng ở khoảng 1,1 GB)</label>
+</div>
+<details><summary>Dùng camera RTSP thật thay cho video mẫu</summary>
+  <div class="grid" id="sources"></div>
+</details>
+<div class="hud" id="hud">Chưa chạy</div>
+<canvas id="chart" width="1100" height="120" style="background:#f6f8fb"></canvas>
+<div class="grid" id="wall" style="grid-template-columns: 1fr 1fr; margin-top: 12px"></div>
+<script type="module" src="main.js"></script>
+</html>

@@ -1,6 +1,13 @@
 # Lap 01: Trình duyệt và luồng video
 
-Gồm Lab 1.1 và Lab 1.2 trong `ROADMAP.md`. JavaScript thuần, không framework, không bước build.
+## Câu hỏi
+
+- **Lab 1.1:** trình duyệt không mở được link `rtsp://`. Đưa hình camera lên web bằng đường nào thì ít trễ nhất?
+- **Lab 1.2:** xử lý mỗi frame tốn 40 ms thì làm ở đâu để trang không bị đơ?
+
+**Trả lời ngắn:** dùng WebRTC, và làm trong Web Worker. Worker **không** làm xử lý nhanh hơn, nó chỉ giữ cho video và giao diện mượt. Phần "xử lý nặng" ở lap này là giả lập (cố tình chờ cho đủ 40 ms); model thật bắt đầu từ Lap 02.
+
+JavaScript thuần, không framework, không bước build.
 
 ## Chạy
 
@@ -9,11 +16,7 @@ Gồm Lab 1.1 và Lab 1.2 trong `ROADMAP.md`. JavaScript thuần, không framewo
 ./scripts/run.sh       # chạy go2rtc + camera giả, Ctrl+C để tắt
 ```
 
-Mở <http://127.0.0.1:1984/> bằng **Chrome/Chromium**. Nếu máy chỉ có Chromium của Playwright:
-
-```bash
-~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome http://127.0.0.1:1984/
-```
+Mở <http://127.0.0.1:1984/> bằng **Chrome/Chromium**, hoặc chạy `../scripts/chrome.sh http://127.0.0.1:1984/`.
 
 Dùng video của bạn làm camera giả: `./scripts/run.sh duong_dan/video.mp4`.
 Dùng camera thật: dán link `rtsp://...` vào ô nhập trên trang (có ở cả hai lab). Khi đó không đo được độ trễ, chỉ xem FPS.
@@ -123,3 +126,11 @@ Transfer chỉ chuyển quyền sở hữu, nên bên gửi không dùng lại �
 2. Tạm bỏ `frame.close()` trong `lab1.2/worker.js`. Chuyện gì xảy ra, sau bao lâu?
 3. Đặt xử lý giả lập còn 10 ms. Chế độ 1 đã đủ mượt chưa? Vậy khi nào mới cần Worker?
 4. Đổi `-g 30` thành `-g 150` trong `fake-camera.sh`. Độ trễ HLS và thời gian hiện hình đầu tiên thay đổi thế nào?
+
+<details><summary>Đáp án</summary>
+
+1. Đã thử: sau 12 giây có 165 frame nằm chờ trong hàng đợi và vẫn tăng, vì mỗi giây tới 30 frame mà chỉ xử lý được 16. Hình bạn thấy trễ hơn thực tế khoảng 10 giây, và ngày càng trễ. Cột JS heap vẫn 2 MB, vì `VideoFrame` nằm ngoài tầm nhìn của nó. Với camera trực tiếp, thà bỏ frame cũ còn hơn xem hình cũ.
+2. Đã thử 12 giây: FPS chưa đổi, chỉ có Console cảnh báo *"A VideoFrame was garbage collected without being closed"*. Chrome dọn hộ nhưng không hứa dọn kịp. Lab 6.1 thử lại chuyện này lâu hơn, và thử cả thứ mà Chrome **không** dọn hộ: tensor trên GPU.
+3. Chưa. Đã thử: video vẫn đủ 30 FPS, nhưng giao diện chỉ còn 30 FPS và có lúc khựng 50 ms. Vì ngoài 10 ms xử lý còn phải mất thêm thời gian lấy pixel ra khỏi frame, cộng lại vượt quá 16,7 ms. Cùng việc đó trong Worker thì giao diện vẫn 60 FPS. Chỉ nên làm trên Main Thread khi **tổng** thời gian mỗi frame nhỏ hơn hẳn 16 ms.
+4. `-g` là khoảng cách giữa hai keyframe, tức frame xem được mà không cần frame trước nó. Từ 1 giây thành 5 giây (video 30 FPS) thì người mới mở trang phải chờ keyframe kế tiếp, lâu nhất 5 giây mới có hình. HLS cắt segment ở keyframe nên segment dài ra và trễ hơn nhiều. (Câu này suy ra từ cách hoạt động, chưa đo.)
+</details>

@@ -1,0 +1,10 @@
+{
+  "name": "Giám sát 4 camera (Lab 6.1)",
+  "short_name": "Giám sát",
+  "start_url": "/lap06/lab6.1/",
+  "scope": "/lap06/",
+  "display": "fullscreen",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

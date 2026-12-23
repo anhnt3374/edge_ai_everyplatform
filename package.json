@@ -1,0 +1,9 @@
+{
+  "name": "edge-ai-web-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test lap*/test/*.test.mjs"
+  }
+}

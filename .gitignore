@@ -1,0 +1,6 @@
+.venv/
+models/
+vendor/
+__pycache__/
+lap04/plate/fonts/
+lap06/out/
