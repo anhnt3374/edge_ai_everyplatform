@@ -14,6 +14,21 @@ scripts/chrome.sh          # terminal khác: mở Chromium có bật WebGPU, và
 
 Lap 01 dùng server riêng: chạy `lap01/scripts/run.sh`. Từ Lab 2.1 trở đi, muốn dán link `rtsp://` thì cũng phải để lệnh này chạy.
 
+### Chạy trên máy khác
+
+Model, video mẫu và thư viện **không** nằm trong git vì quá nặng. Clone về rồi chạy hai lệnh `setup.sh` ở trên là có đủ, kể cả model đọc biển số tự huấn luyện (trọng số nằm sẵn trong `lap04/weights/`).
+
+| Cần có sẵn | Ghi chú |
+| :-- | :-- |
+| Linux | Mới thử trên Pop!_OS 24.04, x86_64. Script cài đặt chưa hỗ trợ Windows và macOS |
+| Node.js 22 trở lên, `ffmpeg`, `curl` | |
+| [`uv`](https://docs.astral.sh/uv/) | Tự tải Python 3.12 và các thư viện |
+| Google Chrome | Hoặc Chromium của Playwright: `npx playwright install chromium` |
+| GPU có Vulkan | Không có thì các lab dùng WebGPU sẽ báo lỗi hoặc rất chậm. Trang mục lục cho biết máy có hay không |
+| Khoảng 2 GB ổ đĩa và mạng | |
+
+Server chỉ mở trên `127.0.0.1`, nên phải mở trình duyệt **ngay trên máy chạy server**, không xem được từ máy khác trong mạng.
+
 ## Học theo thứ tự nào
 
 Mỗi lab trả lời đúng một câu hỏi, và câu trả lời dẫn tới lab kế tiếp.

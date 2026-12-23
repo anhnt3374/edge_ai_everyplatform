@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 for tool in node uv ffmpeg curl; do command -v $tool >/dev/null || { echo "Thiếu $tool"; exit 1; }; done
+node -e 'process.exit(parseInt(process.versions.node) < 22 ? 1 : 0)' || { echo "Cần Node.js 22 trở lên, đang có $(node --version)"; exit 1; }
 mkdir -p vendor models/eval
 
 # get <địa chỉ> <file đích> <sha256>: tải rồi kiểm tra đúng file, vì đây là thứ sẽ chạy trên máy bạn.
