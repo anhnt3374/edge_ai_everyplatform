@@ -1,0 +1,24 @@
+# Cấu hình go2rtc cho Lab 1.1. API và RTSP chỉ mở trên 127.0.0.1.
+app:
+  # Chỉ bật module cần dùng (không bật "exec" vì nó cho phép chạy lệnh tùy ý qua API).
+  modules: [api, ws, rtsp, webrtc, mp4, hls]
+
+api:
+  listen: "127.0.0.1:1984"
+  static_dir: "."          # phục vụ luôn trang lab -> cùng origin với API, khỏi cần CORS
+
+rtsp:
+  listen: "127.0.0.1:18554"  # tránh 8554 mặc định, hay bị trùng với MediaMTX
+
+webrtc:
+  # KHÔNG đặt 127.0.0.1: Chrome không dùng loopback cho ICE, sẽ kẹt ở "connecting".
+  # Người lạ trong LAN không xem được chỉ nhờ cổng này, vì phải đổi SDP qua API trước.
+  listen: ":18555"
+  ice_servers: []            # chạy nội bộ, không cần STUN
+
+streams:
+  # FFmpeg ĐẨY (publish) vào đây.
+  cam_fake:
+  # go2rtc KÉO (pull) RTSP từ đây. Có camera thật thì thay bằng:
+  #   cam: rtsp://user:pass@192.168.1.10:554/stream1
+  cam: rtsp://127.0.0.1:18554/cam_fake

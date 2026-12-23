@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 1.2: Main Thread và Worker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<h1>Lab 1.2: Main Thread và Worker</h1>
+<div class="row">
+  <label><input type="radio" name="mode" value="off" checked> Tắt xử lý</label>
+  <label><input type="radio" name="mode" value="main"> 1. Main Thread + getImageData</label>
+  <label><input type="radio" name="mode" value="worker"> 2. Worker + VideoFrame</label>
+  <label>Xử lý giả lập <input id="work" type="number" value="40" min="0" max="500" style="width:5em"> ms/frame</label>
+</div>
+
+<div class="row">
+  <input id="url" size="50" placeholder="rtsp://user:pass@ip:554/... (để trống = camera giả)">
+  <button id="live">Phát RTSP</button>
+  <button id="file">Về file mẫu</button>
+  <span id="source">Nguồn: file mẫu</span>
+</div>
+
+<h2>Kiểm tra độ mượt bằng mắt</h2>
+<div class="track"><div class="ball" id="ball"></div></div>
+<div class="row"><input placeholder="Gõ thử vào đây ở từng chế độ" size="40"></div>
+<div class="hud" id="hud"></div>
+
+<div class="grid">
+  <div><h2>Video gốc</h2><video id="video" src="sample.mp4" muted autoplay loop playsinline></video></div>
+  <div><h2>Kết quả: Main Thread</h2><canvas id="mainCanvas" width="1280" height="720"></canvas></div>
+  <div><h2>Kết quả: Worker</h2><canvas id="workerCanvas" width="1280" height="720"></canvas></div>
+</div>
+
+<h2 style="margin-top:24px">Chi phí postMessage 1 frame 1080p</h2>
+<div class="row"><button id="bench">Đo copy và transfer</button> (chọn "Tắt xử lý" trước khi đo)</div>
+<div class="hud" id="benchOut">Chưa đo</div>
+<script type="module" src="main.js"></script>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lab 1.1: WebRTC / MSE / HLS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<h1>Lab 1.1: cùng một camera RTSP, ba đường lên trình duyệt</h1>
+<div class="row">
+  <input id="url" size="50" placeholder="rtsp://user:pass@ip:554/... (để trống = camera giả)">
+  <button id="start">Bắt đầu</button>
+  <button id="stop">Dừng</button>
+  <button id="reset">Đo lại từ đầu</button>
+</div>
+<div class="grid">
+  <div><h2>WebRTC</h2><video id="webrtc" muted autoplay playsinline></video></div>
+  <div><h2>MSE</h2><video id="mse" muted autoplay playsinline></video></div>
+  <div><h2>HLS</h2><video id="hls" muted autoplay playsinline></video></div>
+</div>
+<table>
+  <thead><tr><th>Giao thức</th><th>Trạng thái</th><th>Trễ hiện tại (ms)</th><th>Trung vị</th><th>p95</th><th>FPS</th><th>Kích thước</th><th>Số mẫu</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p>Độ trễ tính từ lúc FFmpeg sinh frame tới lúc trình duyệt đưa frame đi hiển thị. Chỉ đo được với camera giả, vì cần mã thời gian đóng trên hình. Với link RTSP khác, xem cột FPS.</p>
+<script src="../vendor/hls.min.js"></script>
+<script type="module" src="main.js"></script>
+</html>
